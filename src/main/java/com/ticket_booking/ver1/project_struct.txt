@@ -1,0 +1,39 @@
+ver1
+├── pom.xml
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── com
+│   │   │       └── ticket_booking
+│   │   │           │
+│   │   │           ├── TicketBookingApplication.java
+│   │   │           │
+│   │   │           ├── config
+│   │   │           │   ├── KeycloakConfig.java       (New)
+│   │   │           │   └── SecurityConfig.java       (Updated)
+│   │   │           │
+│   │   │           ├── controller
+│   │   │           │   ├── AuthController.java       (New - Registration)
+│   │   │           │   └── BookingController.java    (Updated - Cancel/View)
+│   │   │           │
+│   │   │           ├── dto
+│   │   │           │   ├── BookingRequest.java
+│   │   │           │   └── RegisterRequest.java      (New)
+│   │   │           │
+│   │   │           ├── model
+│   │   │           │   └── Booking.java
+│   │   │           │
+│   │   │           ├── repository
+│   │   │           │   └── BookingRepository.java    (Updated - Sort Logic)
+│   │   │           │
+│   │   │           └── service
+│   │   │               ├── BookingService.java       (Updated)
+│   │   │               └── KeycloakUserService.java  (New - Admin API logic)
+│   │   │
+│   │   └── resources
+│   │       ├── application.yml                       (Updated - Added Keycloak props)
+│   │       ├── static
+│   │       │   └── index.html                        (Updated - Full Frontend)
+│   │       └── db
+│   │           └── migration
+│   │               └── V1__init_schema.sql

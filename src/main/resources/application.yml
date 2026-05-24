@@ -1,0 +1,56 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: booking-service
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://pg-ticket-booking-masterfighter999-ad40.j.aivencloud.com:16403/defaultdb?sslmode=require
+    username: ${DB_USER:avnadmin}
+    password: ${DB_PASS}
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate 
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Flyway Migration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    # validate-on-migrate: false
+
+  # Security (Keycloak)
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/ticket-booking-realm
+          jwk-set-uri: http://localhost:8080/realms/ticket-booking-realm/protocol/openid-connect/certs
+
+# Resilience4j Configuration
+resilience4j:
+  circuitbreaker:
+    instances:
+      paymentService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+
+# Custom Keycloak Config for User Management
+# keycloak:
+#   server-url: http://localhost:8080
+#   realm: ticket-booking-realm
+#   client-id: booking-client
+#   client-secret: MFMSe7DPaaa5eFfo4F0EpnRx3kkrVbZV  # <--- PASTE KEYCLOAK CLIENT SECRET HERE
